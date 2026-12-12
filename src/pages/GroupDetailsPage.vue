@@ -71,6 +71,15 @@
           :to="{ name: 'group-edit', params: { groupId } }"
         />
         <q-btn
+          unelevated
+          no-caps
+          color="primary"
+          class="sk-touch"
+          icon="insights"
+          label="Reports"
+          :to="{ name: 'group-reports', params: { groupId } }"
+        />
+        <q-btn
           outline
           no-caps
           color="primary"

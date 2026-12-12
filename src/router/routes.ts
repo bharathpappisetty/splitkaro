@@ -86,6 +86,12 @@ const routes: RouteRecordRaw[] = [
         props: true,
       },
       {
+        path: 'groups/:groupId/reports',
+        name: 'group-reports',
+        component: () => import('@/pages/GroupReportPage.vue'),
+        props: true,
+      },
+      {
         path: 'groups/:groupId/settlements',
         name: 'group-settlements',
         component: () => import('@/pages/SettlementsPage.vue'),
