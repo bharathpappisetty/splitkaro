@@ -1,5 +1,7 @@
 # SplitKaro
 
+Make managing group expenses extremely simple, even when users don't have internet connectivity.
+
 Offline-first group expense splitter for Android (Vue 3, Quasar, TypeScript, Capacitor, local SQLite).
 No account, no backend, no network needed for core use.
 
