@@ -16,6 +16,7 @@
           {{ group.currencyCode }} · {{ memberCount }}
           {{ memberCount === 1 ? 'member' : 'members' }}
         </q-item-label>
+        <q-item-label v-if="position" caption class="sk-position">{{ position }}</q-item-label>
       </q-item-section>
       <q-item-section side>
         <q-badge
@@ -30,7 +31,7 @@
 <script setup lang="ts">
 import type { GroupRecord } from '@/repositories/interfaces';
 
-defineProps<{ group: GroupRecord; memberCount: number }>();
+defineProps<{ group: GroupRecord; memberCount: number; position?: string | null }>();
 </script>
 
 <style scoped>

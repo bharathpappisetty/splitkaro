@@ -52,6 +52,15 @@
           :to="{ name: 'group-members', params: { groupId } }"
         />
         <q-btn
+          unelevated
+          no-caps
+          color="primary"
+          class="sk-touch"
+          icon="balance"
+          label="Balances"
+          :to="{ name: 'group-balances', params: { groupId } }"
+        />
+        <q-btn
           v-if="!isArchived"
           outline
           no-caps

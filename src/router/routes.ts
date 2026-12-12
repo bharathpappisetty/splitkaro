@@ -80,6 +80,24 @@ const routes: RouteRecordRaw[] = [
         props: true,
       },
       {
+        path: 'groups/:groupId/balances',
+        name: 'group-balances',
+        component: () => import('@/pages/GroupBalancesPage.vue'),
+        props: true,
+      },
+      {
+        path: 'groups/:groupId/settlements',
+        name: 'group-settlements',
+        component: () => import('@/pages/SettlementsPage.vue'),
+        props: true,
+      },
+      {
+        path: 'groups/:groupId/settlements/new',
+        name: 'settlement-new',
+        component: () => import('@/pages/SettlementFormPage.vue'),
+        props: true,
+      },
+      {
         path: 'activity',
         name: 'activity',
         component: () => import('@/pages/ActivityPage.vue'),
