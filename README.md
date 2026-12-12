@@ -34,15 +34,15 @@ Money is stored and calculated as integer minor units (`bigint` in the domain), 
 
 ## Commands
 
-| Command | Purpose |
-|---|---|
-| `npm install` | Install dependencies |
-| `npm run dev` | Run the web app in the browser |
-| `npm test` | Run unit tests (Vitest) |
-| `npm run typecheck` | Type-check with vue-tsc |
-| `npm run lint:check` | Prettier check and ESLint |
-| `npm run build` | Production web build (`dist/spa`) |
-| `npm run cap:sync` | Build the Android project and APK via Quasar Capacitor mode |
+| Command              | Purpose                                                     |
+| -------------------- | ----------------------------------------------------------- |
+| `npm install`        | Install dependencies                                        |
+| `npm run dev`        | Run the web app in the browser                              |
+| `npm test`           | Run unit tests (Vitest)                                     |
+| `npm run typecheck`  | Type-check with vue-tsc                                     |
+| `npm run lint:check` | Prettier check and ESLint                                   |
+| `npm run build`      | Production web build (`dist/spa`)                           |
+| `npm run cap:sync`   | Build the Android project and APK via Quasar Capacitor mode |
 
 ## Requirements
 
