@@ -1,4 +1,4 @@
-package com.splitkaro.app;
+package com.bbnsplit.app;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

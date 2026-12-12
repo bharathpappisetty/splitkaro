@@ -506,7 +506,7 @@ npm install pinia
 npm install @capacitor/core
 npm install -D @capacitor/cli
 
-npx cap init SplitKaro com.splitkaro.app
+npx cap init SplitKaro com.bbnsplit.app
 npm install @capacitor/android
 npx cap add android
 
