@@ -1,0 +1,27 @@
+// Quasar Sass (& SCSS) Variables
+// --------------------------------------------------
+// To customize the look and feel of this app, you can override
+// the Sass/SCSS variables found in Quasar's source Sass/SCSS files.
+
+// Check documentation for full list of Quasar variables
+
+// Your own variables (that are declared here) and Quasar's own
+// ones will be available out of the box in your .vue/.scss/.sass files
+
+// It's highly recommended to change the default colors
+// to match your app's branding.
+// Tip: Use the "Theme Builder" on Quasar's documentation website.
+
+// SplitKaro brand palette. Balance semantics (positive/negative) are always
+// paired with text and icons in the UI, never colour alone.
+$primary: #0b7a75;
+$secondary: #3b4a5a;
+$accent: #0b7a75;
+
+$dark: #171b21;
+$dark-page: #0f1216;
+
+$positive: #13703d;
+$negative: #b42318;
+$info: #1d6fa5;
+$warning: #9a6700;

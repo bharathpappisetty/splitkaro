@@ -1,0 +1,46 @@
+// Semantic design tokens (docs/02-SplitKaro-UX-Design-Specification.md, section 2).
+// Components reference these custom properties, never raw colours, so light and
+// dark themes stay consistent. Quasar adds `body--light` / `body--dark` to <body>.
+
+:root,
+body.body--light {
+  --sk-bg: #f4f5f7;
+  --sk-surface: #ffffff;
+  --sk-surface-raised: #ffffff;
+  --sk-text: #14171f;
+  --sk-text-muted: #556070;
+  --sk-border: #d9dee6;
+  --sk-primary: #0b7a75;
+  --sk-on-primary: #ffffff;
+  --sk-positive: #13703d;
+  --sk-negative: #b42318;
+  --sk-neutral: #556070;
+  --sk-focus: #0b7a75;
+}
+
+body.body--dark {
+  --sk-bg: #0f1216;
+  --sk-surface: #171b21;
+  --sk-surface-raised: #1e232b;
+  --sk-text: #eef1f5;
+  --sk-text-muted: #a9b2bf;
+  --sk-border: #2e3642;
+  --sk-primary: #4fd1c5;
+  --sk-on-primary: #04201e;
+  --sk-positive: #4ade80;
+  --sk-negative: #fb7185;
+  --sk-neutral: #a9b2bf;
+  --sk-focus: #4fd1c5;
+}
+
+// Spacing scale from the UX spec (dp): 4 / 8 / 12 / 16 / 24 / 32.
+:root {
+  --sk-space-1: 4px;
+  --sk-space-2: 8px;
+  --sk-space-3: 12px;
+  --sk-space-4: 16px;
+  --sk-space-6: 24px;
+  --sk-space-8: 32px;
+  --sk-radius-card: 16px;
+  --sk-touch-target: 48px;
+}

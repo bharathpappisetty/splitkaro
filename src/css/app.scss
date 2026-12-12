@@ -1,0 +1,23 @@
+// App-wide styles. Design tokens live in tokens.scss.
+@import './tokens.scss';
+
+body {
+  background: var(--sk-bg);
+  color: var(--sk-text);
+}
+
+// Tabular numerals for all monetary values (UX spec, section 2.1).
+.sk-amount {
+  font-variant-numeric: tabular-nums;
+}
+
+// Keep controls at least 48dp tall for comfortable touch use.
+.sk-touch {
+  min-height: var(--sk-touch-target);
+}
+
+// Visible keyboard focus for accessibility.
+:focus-visible {
+  outline: 2px solid var(--sk-focus);
+  outline-offset: 2px;
+}
