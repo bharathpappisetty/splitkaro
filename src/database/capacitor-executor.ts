@@ -72,13 +72,13 @@ export class CapacitorSqlExecutor implements SqlExecutor {
   }
 
   private transactionScope(): SqlExecutor {
-    return {
+    const scope: SqlExecutor = {
       query: (sql, params = []) => this.rawQuery(sql, params),
       run: (sql, params = []) => this.rawRun(sql, params),
       exec: (sql) => this.rawExec(sql),
-      transaction: () => {
-        throw new Error('Nested transactions are not supported');
-      },
+      // Already inside the outer transaction: nested work joins it instead of beginning another.
+      transaction: <T>(work: (tx: SqlExecutor) => Promise<T>) => work(scope),
     };
+    return scope;
   }
 }
