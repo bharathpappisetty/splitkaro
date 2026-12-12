@@ -6,6 +6,7 @@ import {
   createWebHistory,
 } from 'vue-router';
 
+import { useAppStore } from '@/stores/app.store';
 import routes from './routes';
 
 /*
@@ -32,6 +33,15 @@ export default defineRouter((/* { store, ssrContext } */) => {
     // quasar.conf.js -> build -> vueRouterMode
     // quasar.conf.js -> build -> publicPath
     history: createHistory(import.meta.env.QUASAR_VUE_ROUTER_BASE),
+  });
+
+  // Every screen except Splash needs the local database. Send users to Splash until it is open.
+  Router.beforeEach((to) => {
+    const app = useAppStore();
+    if (to.name !== 'splash' && app.status !== 'ready') {
+      return { name: 'splash', query: { next: to.fullPath } };
+    }
+    return true;
   });
 
   return Router;

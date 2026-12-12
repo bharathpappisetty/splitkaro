@@ -1,24 +1,10 @@
 import type { SqlExecutor } from '@/database/sql-executor';
-import type {
-  ActivityRepository,
-  ExpenseRepository,
-  GroupRepository,
-  MemberRepository,
-  SettlementRepository,
-} from '../interfaces';
+import type { Repositories, UnitOfWork } from '../interfaces';
 import { SqliteActivityRepository } from './activity-repository';
 import { SqliteExpenseRepository } from './expense-repository';
 import { SqliteGroupRepository } from './group-repository';
 import { SqliteMemberRepository } from './member-repository';
 import { SqliteSettlementRepository } from './settlement-repository';
-
-export interface Repositories {
-  groups: GroupRepository;
-  members: MemberRepository;
-  expenses: ExpenseRepository;
-  settlements: SettlementRepository;
-  activity: ActivityRepository;
-}
 
 export function createSqliteRepositories(db: SqlExecutor): Repositories {
   return {
@@ -30,4 +16,10 @@ export function createSqliteRepositories(db: SqlExecutor): Repositories {
   };
 }
 
-export { newId, nowIso } from './mappers';
+/** Unit of work over one SQLite connection. Writes go through `transaction`. */
+export function createSqliteUnitOfWork(db: SqlExecutor): UnitOfWork {
+  return {
+    repositories: createSqliteRepositories(db),
+    transaction: (work) => db.transaction((tx) => work(createSqliteRepositories(tx))),
+  };
+}

@@ -2,6 +2,11 @@ import type { RouteRecordRaw } from 'vue-router';
 
 const routes: RouteRecordRaw[] = [
   {
+    path: '/splash',
+    name: 'splash',
+    component: () => import('@/pages/SplashPage.vue'),
+  },
+  {
     path: '/',
     component: () => import('@/layouts/MainLayout.vue'),
     children: [
@@ -14,6 +19,41 @@ const routes: RouteRecordRaw[] = [
         path: 'groups',
         name: 'groups',
         component: () => import('@/pages/GroupsPage.vue'),
+      },
+      {
+        path: 'groups/new',
+        name: 'group-new',
+        component: () => import('@/pages/GroupFormPage.vue'),
+      },
+      {
+        path: 'groups/:groupId',
+        name: 'group-details',
+        component: () => import('@/pages/GroupDetailsPage.vue'),
+        props: true,
+      },
+      {
+        path: 'groups/:groupId/edit',
+        name: 'group-edit',
+        component: () => import('@/pages/GroupFormPage.vue'),
+        props: true,
+      },
+      {
+        path: 'groups/:groupId/members',
+        name: 'group-members',
+        component: () => import('@/pages/MembersPage.vue'),
+        props: true,
+      },
+      {
+        path: 'groups/:groupId/members/new',
+        name: 'member-new',
+        component: () => import('@/pages/MemberFormPage.vue'),
+        props: true,
+      },
+      {
+        path: 'groups/:groupId/members/:memberId/edit',
+        name: 'member-edit',
+        component: () => import('@/pages/MemberFormPage.vue'),
+        props: true,
       },
       {
         path: 'activity',

@@ -26,14 +26,6 @@ export function fromDbAmount(value: unknown): bigint {
   return BigInt(number);
 }
 
-export function nowIso(): string {
-  return new Date().toISOString();
-}
-
-export function newId(): string {
-  return crypto.randomUUID();
-}
-
 export function nullable<T>(value: T | null | undefined): T | null {
   return value ?? null;
 }

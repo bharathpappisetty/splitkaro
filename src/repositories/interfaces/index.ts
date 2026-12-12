@@ -157,3 +157,20 @@ export interface ActivityRepository {
   append(entry: ActivityRow): Promise<void>;
   listByGroup(groupId: string, limit: number): Promise<ActivityRow[]>;
 }
+
+export interface Repositories {
+  groups: GroupRepository;
+  members: MemberRepository;
+  expenses: ExpenseRepository;
+  settlements: SettlementRepository;
+  activity: ActivityRepository;
+}
+
+/**
+ * Provides repositories to application use cases without exposing SQL or the database driver.
+ * `repositories` is for reads. `transaction` runs a write set atomically.
+ */
+export interface UnitOfWork {
+  readonly repositories: Repositories;
+  transaction<T>(work: (repos: Repositories) => Promise<T>): Promise<T>;
+}
