@@ -56,8 +56,9 @@ purchases.
 
 ## Store assets still needed
 
-- App icon, 512 x 512 PNG. The current launcher icon is Capacitor's default and must be replaced
-  with the final brand artwork before release. This is a design decision.
+- App icon: done. `docs/store/play-icon-512.png` (512 x 512). Launcher icons are in
+  `src-capacitor/android/app/src/main/res/mipmap-*`, generated from `appicon.jpg` with the white
+  squircle corners filled in, and the adaptive background is #22248F.
 - Feature graphic, 1024 x 500 PNG.
 - At least two phone screenshots, taken from a clean device with sample data, not the test
   groups used during development.
