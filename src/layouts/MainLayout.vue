@@ -2,7 +2,7 @@
   <q-layout view="hHh lpR fFf">
     <q-header class="sk-header" bordered>
       <q-toolbar class="sk-touch">
-        <q-toolbar-title class="text-weight-bold">SplitKaro</q-toolbar-title>
+        <q-toolbar-title class="text-weight-bold">bbnsplit</q-toolbar-title>
         <q-btn
           flat
           round

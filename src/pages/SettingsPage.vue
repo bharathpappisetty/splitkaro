@@ -24,7 +24,7 @@
     <section class="sk-card q-pa-md" aria-labelledby="privacy-heading">
       <h2 id="privacy-heading" class="text-subtitle1 text-weight-medium q-mb-sm">Privacy</h2>
       <p class="text-body2 sk-muted q-mb-none">
-        SplitKaro needs no account or internet connection. Your groups and expenses are stored only
+        bbnsplit needs no account or internet connection. Your groups and expenses are stored only
         on this device.
       </p>
     </section>

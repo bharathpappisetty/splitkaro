@@ -1,8 +1,8 @@
 {
   "name": "splitkaro",
   "version": "0.0.1",
-  "description": "SplitKaro - offline-first group expense splitter",
-  "productName": "SplitKaro",
+  "description": "bbnsplit - offline-first group expense splitter",
+  "productName": "bbnsplit",
   "type": "module",
   "private": true,
   "scripts": {

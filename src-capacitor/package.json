@@ -1,9 +1,10 @@
 {
   "name": "splitkaro-capacitor",
   "version": "1.0.0",
-  "description": "SplitKaro Capacitor shell (Android)",
+  "description": "bbnsplit Capacitor shell (Android)",
   "private": true,
   "dependencies": {
+    "@capacitor-community/sqlite": "8.1.1",
     "@capacitor/android": "^9.2.0",
     "@capacitor/app": "9.0.2",
     "@capacitor/cli": "9.2.0",

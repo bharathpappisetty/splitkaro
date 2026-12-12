@@ -1,6 +1,6 @@
 <template>
   <q-page class="column flex-center text-center q-pa-xl">
-    <div class="text-h4 text-weight-bold">SplitKaro</div>
+    <div class="text-h4 text-weight-bold">bbnsplit</div>
 
     <template v-if="app.status !== 'failed'">
       <q-spinner-dots size="40px" color="primary" class="q-mt-lg" aria-label="Loading" />

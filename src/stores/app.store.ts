@@ -8,9 +8,9 @@ import type { UnitOfWork } from '@/repositories/interfaces';
 export type StartupStatus = 'idle' | 'starting' | 'ready' | 'failed';
 
 const FRIENDLY_FAILURE =
-  "We couldn't open your local data. Try again. If this keeps happening, restart SplitKaro.";
+  "We couldn't open your local data. Try again. If this keeps happening, restart bbnsplit.";
 const WEB_PREVIEW_NOTICE =
-  'SplitKaro stores data on your Android device. The browser preview cannot store data yet.';
+  'bbnsplit stores data on your Android device. The browser preview cannot store data yet.';
 
 /** App-wide startup state: opens the local database once and hands out the unit of work. */
 export const useAppStore = defineStore('app', () => {
