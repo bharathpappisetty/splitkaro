@@ -19,3 +19,8 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Tink (crypto, pulled in by the SQLite plugin's dependencies) references compile-time-only
+# annotation classes that are not shipped in the app. They are safe to ignore.
+-dontwarn com.google.errorprone.annotations.**
+-dontwarn javax.annotation.**
