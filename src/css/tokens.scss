@@ -16,6 +16,7 @@ body.body--light {
   --sk-negative: #b42318;
   --sk-neutral: #556070;
   --sk-focus: #0b7a75;
+  --sk-bg-overlay: rgba(244, 245, 247, 0.9);
 }
 
 body.body--dark {
@@ -31,6 +32,7 @@ body.body--dark {
   --sk-negative: #fb7185;
   --sk-neutral: #a9b2bf;
   --sk-focus: #4fd1c5;
+  --sk-bg-overlay: rgba(15, 18, 22, 0.9);
 }
 
 // Spacing scale from the UX spec (dp): 4 / 8 / 12 / 16 / 24 / 32.

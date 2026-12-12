@@ -1,8 +1,13 @@
 // App-wide styles. Design tokens live in tokens.scss.
 @import './tokens.scss';
 
+// Background photo sits behind every screen, under a theme-coloured overlay for readable text.
 body {
-  background: var(--sk-bg);
+  background-color: var(--sk-bg);
+  background-image: linear-gradient(var(--sk-bg-overlay), var(--sk-bg-overlay)), url('../assets/app-background.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
   color: var(--sk-text);
 }
 
