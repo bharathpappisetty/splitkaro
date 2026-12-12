@@ -153,6 +153,17 @@ export interface SettlementRepository {
   reverse(id: string, reason: string, at: string): Promise<void>;
 }
 
+export interface CategoryRow {
+  id: string;
+  name: string;
+  icon: string | null;
+  isDefault: boolean;
+}
+
+export interface CategoryRepository {
+  listActive(): Promise<CategoryRow[]>;
+}
+
 export interface ActivityRepository {
   append(entry: ActivityRow): Promise<void>;
   listByGroup(groupId: string, limit: number): Promise<ActivityRow[]>;
@@ -164,6 +175,7 @@ export interface Repositories {
   expenses: ExpenseRepository;
   settlements: SettlementRepository;
   activity: ActivityRepository;
+  categories: CategoryRepository;
 }
 
 /**

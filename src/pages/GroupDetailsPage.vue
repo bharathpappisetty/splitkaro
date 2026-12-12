@@ -38,6 +38,15 @@
           no-caps
           color="primary"
           class="sk-touch"
+          icon="receipt_long"
+          label="Expenses"
+          :to="{ name: 'group-expenses', params: { groupId } }"
+        />
+        <q-btn
+          unelevated
+          no-caps
+          color="primary"
+          class="sk-touch"
           icon="group"
           label="Members"
           :to="{ name: 'group-members', params: { groupId } }"

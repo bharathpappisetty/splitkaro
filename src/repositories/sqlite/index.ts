@@ -1,6 +1,7 @@
 import type { SqlExecutor } from '@/database/sql-executor';
 import type { Repositories, UnitOfWork } from '../interfaces';
 import { SqliteActivityRepository } from './activity-repository';
+import { SqliteCategoryRepository } from './category-repository';
 import { SqliteExpenseRepository } from './expense-repository';
 import { SqliteGroupRepository } from './group-repository';
 import { SqliteMemberRepository } from './member-repository';
@@ -13,6 +14,7 @@ export function createSqliteRepositories(db: SqlExecutor): Repositories {
     expenses: new SqliteExpenseRepository(db),
     settlements: new SqliteSettlementRepository(db),
     activity: new SqliteActivityRepository(db),
+    categories: new SqliteCategoryRepository(db),
   };
 }
 
