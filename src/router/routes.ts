@@ -107,6 +107,11 @@ const routes: RouteRecordRaw[] = [
         name: 'settings',
         component: () => import('@/pages/SettingsPage.vue'),
       },
+      {
+        path: 'backup',
+        name: 'backup',
+        component: () => import('@/pages/BackupPage.vue'),
+      },
     ],
   },
 

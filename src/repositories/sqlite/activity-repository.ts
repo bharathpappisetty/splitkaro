@@ -34,9 +34,15 @@ export class SqliteActivityRepository implements ActivityRepository {
   }
 
   async listByGroup(groupId: string, limit: number): Promise<ActivityRow[]> {
+    return this.listRecent(limit, groupId);
+  }
+
+  async listRecent(limit: number, groupId: string | null): Promise<ActivityRow[]> {
     const rows = await this.db.query<ActivityDbRow>(
-      'SELECT * FROM activity_log WHERE group_id = ? ORDER BY created_at DESC LIMIT ?',
-      [groupId, limit],
+      `SELECT * FROM activity_log
+       WHERE (? IS NULL AND group_id IS NOT NULL) OR group_id = ?
+       ORDER BY created_at DESC, id DESC LIMIT ?`,
+      [groupId, groupId, limit],
     );
     return rows.map((row) => ({
       id: row.id,

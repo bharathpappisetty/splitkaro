@@ -21,6 +21,19 @@
       </p>
     </section>
 
+    <section class="sk-card q-pa-md q-mb-md" aria-labelledby="data-heading">
+      <h2 id="data-heading" class="text-subtitle1 text-weight-medium q-mb-sm">Data</h2>
+      <q-btn
+        outline
+        no-caps
+        color="primary"
+        class="sk-touch"
+        icon="backup"
+        label="Backup and restore"
+        :to="{ name: 'backup' }"
+      />
+    </section>
+
     <section class="sk-card q-pa-md" aria-labelledby="privacy-heading">
       <h2 id="privacy-heading" class="text-subtitle1 text-weight-medium q-mb-sm">Privacy</h2>
       <p class="text-body2 sk-muted q-mb-none">

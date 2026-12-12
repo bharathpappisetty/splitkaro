@@ -71,6 +71,16 @@
           :to="{ name: 'group-edit', params: { groupId } }"
         />
         <q-btn
+          outline
+          no-caps
+          color="primary"
+          class="sk-touch"
+          icon="ios_share"
+          label="Export group backup"
+          :loading="busy"
+          @click="exportGroup"
+        />
+        <q-btn
           flat
           no-caps
           :color="isArchived ? 'primary' : 'negative'"
@@ -90,8 +100,10 @@ import { computed, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useQuasar } from 'quasar';
 import type { GroupDetail } from '@/application/group-management';
+import { useBackupStore } from '@/stores/backup.store';
 import { useGroupsStore } from '@/stores/groups.store';
 import { confirmAction } from '@/utils/confirm';
+import { shareTextFile } from '@/utils/file-transfer';
 import { userMessageOf } from '@/utils/form-errors';
 
 const props = defineProps<{ groupId: string }>();
@@ -99,6 +111,7 @@ const props = defineProps<{ groupId: string }>();
 const $q = useQuasar();
 const router = useRouter();
 const groups = useGroupsStore();
+const backup = useBackupStore();
 
 const detail = ref<GroupDetail | null>(null);
 const loading = ref(true);
@@ -142,6 +155,18 @@ async function toggleArchive() {
     await groups.setArchived(group.id, archive);
     await load();
     $q.notify({ message: archive ? 'Group archived' : 'Group unarchived', color: 'positive' });
+  } catch (error) {
+    $q.notify({ message: userMessageOf(error), color: 'negative' });
+  } finally {
+    busy.value = false;
+  }
+}
+
+async function exportGroup() {
+  busy.value = true;
+  try {
+    const { fileName, contents } = await backup.build(props.groupId);
+    await shareTextFile(fileName, contents, 'bbnsplit group backup');
   } catch (error) {
     $q.notify({ message: userMessageOf(error), color: 'negative' });
   } finally {

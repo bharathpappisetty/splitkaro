@@ -167,6 +167,8 @@ export interface CategoryRepository {
 export interface ActivityRepository {
   append(entry: ActivityRow): Promise<void>;
   listByGroup(groupId: string, limit: number): Promise<ActivityRow[]>;
+  /** Newest first. With `groupId` null, returns entries for all groups (not app-level events). */
+  listRecent(limit: number, groupId: string | null): Promise<ActivityRow[]>;
 }
 
 export interface Repositories {
